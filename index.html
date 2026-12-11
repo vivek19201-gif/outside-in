@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivek Singh · Outside-in: Holland & Barrett</title>
+<meta name="description" content="An outside-in diagnostic by Vivek Singh. How AI could turn Holland & Barrett's growth into margin, using public data only.">
+<meta property="og:title" content="Outside-in: turning growth into margin with AI">
+<meta property="og:description" content="One real company, public data only, the work a strategy consultant does before seeing client data. By Vivek Singh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#00022C; --navy2:#0A0D4A; --blue:#0400D4; --cyan:#23FCF0; --ink:#282D35; --muted:#5E6472;
+  --lav:#F2F2FD; --line:#E3E2EE; --white:#fff; --amber:#F5A524; --red:#E5484D; --green:#12A594;
+  --radius:14px; --max:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{font-family:Montserrat,"Proxima Nova",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+sup a{color:var(--blue);text-decoration:none;font-weight:600;font-size:.72em;margin-left:1px}
+.e{display:inline-block;font-size:.66em;font-weight:700;color:var(--blue);border:1px solid var(--blue);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:middle;line-height:1.4}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(0,2,44,.92);backdrop-filter:blur(8px);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{font-weight:800;letter-spacing:.02em;font-size:15px;text-decoration:none}
+.brand span{color:var(--cyan)}
+.navlinks{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0;font-family:inherit;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-cyan{background:var(--cyan);color:var(--navy)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-outline{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--cyan);width:0}
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 85% 10%,rgba(4,0,212,.85),transparent 60%),radial-gradient(800px 500px at 10% 90%,rgba(35,252,240,.12),transparent 60%),var(--navy);color:#fff;padding:72px 0 64px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px);pointer-events:none}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}
+.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.08;font-weight:500;margin:14px 0 14px;max-width:820px}
+.hero h1 b{font-weight:800}
+.hero p.lead{font-size:18px;color:#D9DAF5;max-width:680px}
+.case{margin-top:34px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:26px;position:relative;z-index:1}
+.case .co{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.case .co strong{font-size:22px}
+.case .co span{color:#B9BBE6;font-size:14px}
+.headline{font-size:clamp(20px,2.6vw,28px);font-weight:700;line-height:1.25;margin:14px 0 22px;max-width:900px}
+.headline em{font-style:normal;color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:rgba(0,2,44,.55);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px}
+.stat .n{font-size:28px;font-weight:800;color:#fff}
+.stat .n.down{color:#FF9EA1}
+.stat .l{font-size:13px;color:#C9CBF0;margin-top:2px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.chapters{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:1}
+.chip{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--cyan);margin-right:6px}
+/* sections */
+section.ch{padding:72px 0;border-bottom:1px solid var(--line)}
+section.ch:nth-of-type(even){background:var(--lav)}
+.chhead{margin-bottom:28px}
+.num{font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.14em}
+.chhead h2{font-size:clamp(26px,3.4vw,38px);line-height:1.12;color:var(--navy);font-weight:800;margin-top:6px}
+.chhead p.sub{color:var(--muted);font-size:17px;margin-top:8px;max-width:640px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:var(--blue);border:1px solid #CFCDF6;border-radius:999px;padding:5px 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{font-size:16px;color:var(--navy);margin-bottom:12px;font-weight:800}
+.card h3 small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+ul.clean{list-style:none}
+ul.clean li{padding:8px 0 8px 18px;position:relative;border-bottom:1px dashed var(--line);font-size:15px}
+ul.clean li:last-child{border-bottom:0}
+ul.clean li:before{content:"";position:absolute;left:0;top:16px;width:7px;height:7px;border-radius:2px;background:var(--blue)}
+/* toggle */
+.toggle{display:inline-flex;background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:14px}
+.toggle button{border:0;background:transparent;font-family:inherit;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.toggle button.on{background:var(--navy);color:#fff}
+.panel{display:none}.panel.on{display:block}
+/* issue tree */
+.tree .q{background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;font-weight:700;font-size:15px}
+.branches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;position:relative}
+.branch{border-top:3px solid var(--cyan);background:var(--lav);border-radius:10px;padding:12px}
+.branch b{display:block;color:var(--navy);font-size:14px;margin-bottom:6px}
+.branch div{font-size:13px;color:var(--ink);padding:3px 0}
+.recos{margin-top:12px;font-size:14px}
+.recos b{color:var(--blue)}
+/* scorecard */
+.score{width:100%;border-collapse:collapse;font-size:14px;margin-top:22px;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.score th{background:var(--navy);color:#fff;text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px}
+.score td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.score td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.p-g{background:#DDF6F2;color:#0B7A6D}.p-a{background:#FFF1D6;color:#9A5B00}.p-r{background:#FFE1E2;color:#B4232A}
+/* proof */
+.proof{margin-top:26px;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--radius);padding:20px 22px;display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:start}
+.proof .lab{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.proof ul{list-style:none;display:grid;gap:8px}
+.proof li{font-size:15px;color:#E6E7FB;padding-left:16px;position:relative}
+.proof li:before{content:"›";position:absolute;left:0;color:var(--cyan);font-weight:800}
+.proof li b{color:#fff}
+/* value bars */
+.levers{display:grid;gap:10px}
+.lever{display:grid;grid-template-columns:minmax(180px,1.1fr) 2fr 80px;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lever .name{font-weight:700;color:var(--navy);font-size:14px}
+.lever .name small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+.track{position:relative;height:12px;background:var(--lav);border-radius:999px}
+.range{position:absolute;top:0;height:12px;border-radius:999px;background:linear-gradient(90deg,var(--blue),#5B57FF);width:0;transition:width 1s ease}
+.lever.eff .range{background:linear-gradient(90deg,#0BBFB5,var(--cyan))}
+.lever .val{font-weight:800;color:var(--navy);text-align:right;font-size:15px}
+.grouplab{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 2px}
+.total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px}
+.total .big{font-size:26px;font-weight:800;color:var(--cyan)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+/* matrix */
+.mx{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.mxlist{display:grid;gap:6px;font-size:14px}
+.mxlist div{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line)}
+.mxlist div:last-child{border:0}
+.dotk{flex:0 0 22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;background:#8C8FA8}
+.dotk.top{background:var(--blue)}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.phase{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;border-top:4px solid var(--blue)}
+.phase:nth-child(2){border-top-color:#5B57FF}.phase:nth-child(3){border-top-color:var(--cyan)}
+.phase .d{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--blue);text-transform:uppercase}
+.phase h4{font-size:16px;color:var(--navy);margin:4px 0 8px}
+.phase li{font-size:14px;margin-left:16px;padding:2px 0}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--navy)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:700;color:var(--navy)}
+.agenda li{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px;list-style:none}
+.agenda li span{flex:0 0 62px;font-weight:800;color:var(--blue);white-space:nowrap}
+.stake{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stake div{background:var(--lav);border-radius:10px;padding:10px 12px;font-size:13px}
+.stake b{display:block;color:var(--navy);font-size:13px}
+/* memo */
+.memo{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 18px 40px rgba(0,2,44,.08)}
+.memo .row{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.memo .row:last-child{border:0}
+.memo .row b{color:var(--blue);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.next div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px}
+.next b{display:block;color:var(--navy);margin-bottom:4px}
+/* about */
+.about{background:var(--navy);color:#fff;padding:72px 0}
+.about h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+.about p{color:#D9DAF5;font-size:17px;max-width:720px;margin-top:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.facts span{font-size:13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;color:#E6E7FB}
+/* footer */
+footer{padding:40px 0 60px;font-size:13px;color:var(--muted)}
+footer ol{margin:12px 0 0 18px;display:grid;gap:4px}
+footer a{color:var(--blue)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,2,44,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:18px;max-width:760px;width:100%;max-height:86vh;overflow:auto;padding:26px}
+.modal h3{color:var(--navy);font-size:22px}
+.modal p{color:var(--muted);font-size:14px;margin:6px 0 14px}
+.modal table td:last-child{white-space:nowrap}
+.modal a.go{color:var(--blue);font-weight:700;text-decoration:none}
+.close{float:right;border:0;background:var(--lav);border-radius:999px;width:34px;height:34px;font-size:18px;cursor:pointer}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid2,.tl,.next{grid-template-columns:1fr}
+  .branches{grid-template-columns:1fr}
+  .proof{grid-template-columns:1fr}
+  .lever{grid-template-columns:1fr;gap:8px}
+  .lever .val{text-align:left}
+  .memo .row{grid-template-columns:1fr;gap:4px}
+  .tags{justify-content:flex-start}
+  .hide-m{display:none}
+  .btn{padding:8px 12px;font-size:12px}
+  .score td:first-child{white-space:normal}
+  .score{font-size:13px}.score th,.score td{padding:9px 8px}
+  .score th:nth-child(2),.score td:nth-child(2){width:1%}
+  .tbl{font-size:13px}.tbl th,.tbl td{padding:7px 6px}
+  .card{padding:16px;overflow-x:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">VIVEK SINGH<span class="hide-m"> <span>·</span> OUTSIDE-IN</span></a>
+    <div class="navlinks">
+      <button class="btn btn-ghost hide-m" id="openMap">What this shows</button>
+      <a class="btn btn-ghost hide-m" href="Vivek_Singh_CV.pdf" target="_blank" rel="noopener">CV</a>
+      <a class="btn btn-cyan" href="HB-Decision-Memo.pdf" target="_blank" rel="noopener">Memo PDF</a>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="kicker">Outside-in diagnostic · Public data only</div>
+    <h1>Hi, I'm Vivek. <b>I turn AI into business value.</b></h1>
+    <p class="lead">To show how, I took one real company and did the work a strategy consultant does before seeing any client data. Five short chapters. About two minutes.</p>
+
+    <div class="case">
+      <div class="co"><strong>Holland & Barrett</strong><span>The UK's largest health and wellness retailer, owned by LetterOne<sup><a href="#s12">12</a></sup></span></div>
+      <div class="headline">Sales are up 11%. EBITDA is down 5%. The data backbone is built. <em>Now AI has to pay for it.</em></div>
+      <div class="stats">
+        <div class="stat"><div class="n">£981m</div><div class="l">FY25 revenue, up 11%<sup><a href="#s1">1</a></sup></div></div>
+        <div class="stat"><div class="n down">£81.6m</div><div class="l">EBITDA, down from £86.2m<sup><a href="#s2">2</a></sup></div></div>
+        <div class="stat"><div class="n">21%</div><div class="l">of sales now digital, up 20%<sup><a href="#s1">1</a></sup></div></div>
+        <div class="stat"><div class="n">£43.5m</div><div class="l">spent on technology, up from £30.9m<sup><a href="#s3">3</a></sup></div></div>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-cyan" href="#ch1">Read the case</a>
+        <a class="btn btn-ghost" href="HB-Decision-Memo.pdf" target="_blank" rel="noopener">One-page memo</a>
+      </div>
+    </div>
+
+    <div class="chapters">
+      <a class="chip" href="#ch1"><b>01</b>Diagnose</a>
+      <a class="chip" href="#ch2"><b>02</b>Opportunities</a>
+      <a class="chip" href="#ch3"><b>03</b>AI roadmap</a>
+      <a class="chip" href="#ch4"><b>04</b>Deliver and track</a>
+      <a class="chip" href="#ch5"><b>05</b>Decide</a>
+    </div>
+  </div>
+</header>
+
+<!-- 01 -->
+<section class="ch" id="ch1">
+  <div class="wrap">
+    <div class="chhead rv">
+      <div><div class="num">01 · DIAGNOSE</div><h2>Growth is real. Profit is not keeping up.</h2>
+      <p class="sub">First, structure the problem and look at the whole business, the consumer side and the partner side.</p></div>
+      <div class="tags"><span class="tag">Structure the challenge</span><span class="tag">Analyse the business</span><span class="tag">B2B and B2C</span></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card rv">
+        <div class="toggle" role="tablist">
+          <button class="on" data-p="b2c">Consumers (B2C)</button>
+          <button data-p="b2b">Partners (B2B)</button>
+        </div>
+        <div class="panel on" id="b2c">
+          <ul class="clean">
+            <li>809 stores across the UK and Ireland<sup><a href="#s5">5</a></sup></li>
+            <li>£249m of digital sales, £39m of it through the app<sup><a href="#s1">1</a></sup></li>
+            <li>The H&B&Me app has personalised goals, a digital coach and home blood tests<sup><a href="#s7">7</a></sup></li>
+            <li>4.2 stars from 22,646 Trustpilot reviews, yet 19% are one star<sup><a href="#s6">6</a></sup></li>
+          </ul>
+        </div>
+        <div class="panel" id="b2b">
+          <ul class="clean">
+            <li>57 franchised stores abroad, with long-term partners in the UAE and Saudi Arabia<sup><a href="#s5">5</a></sup><sup><a href="#s9">9</a></sup></li>
+            <li>An exclusive distribution partnership with DFI Retail Group in Asia<sup><a href="#s9">9</a></sup></li>
+            <li>Hundreds of supplement and beauty brands on its shelves, with no visible retail media offer for them<span class="e">E</span></li>
+            <li>Own brand is close to half of sales, so brand partners and own label compete for the same shelf<sup><a href="#s5">5</a></sup></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card tree rv">
+        <h3>The key question<small>Every analysis below answers one branch of this tree</small></h3>
+        <div class="q">How can H&B add £15m+ of EBITDA within 24 months without slowing growth?</div>
+        <div class="branches">
+          <div class="branch"><b>A. Grow higher-margin revenue</b><div>Repeat buying in the app</div><div>Retail media for brands</div><div>Franchise partner playbook</div></div>
+          <div class="branch"><b>B. Cut the cost to serve</b><div>AI forecasting and replenishment</div><div>AI service assistant</div><div>Staffing from footfall data</div></div>
+          <div class="branch"><b>C. Prove the tech pays back</b><div>Every AI initiative on a P&L tracker</div><div>Scale or stop at day 100</div></div>
+        </div>
+        <div class="recos"><b>So what.</b> Start where the data already exists and the payback is fastest, then fund the bigger bets from the first wins.</div>
+      </div>
+    </div>
+
+    <table class="score rv">
+      <thead><tr><th>Area</th><th>Rating</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Market</td><td><span class="pill p-g">Strong</span></td><td>Wellness demand is rising, helped by TikTok health trends and weight-loss injections<sup><a href="#s8">8</a></sup></td></tr>
+        <tr><td>Customers</td><td><span class="pill p-a">Watch</span></td><td>A loyal base, but one review in five is one star. Recent complaints cluster on refunds, deliveries and collection<sup><a href="#s6">6</a></sup></td></tr>
+        <tr><td>Competitors</td><td><span class="pill p-a">Watch</span></td><td>Supermarkets, pharmacies and online marketplaces compete on price for core vitamins<span class="e">E</span></td></tr>
+        <tr><td>Business model</td><td><span class="pill p-g">Strong</span></td><td>Own brand near 50% of sales<sup><a href="#s5">5</a></sup>. Gross margin about 59%<sup><a href="#s14">14</a></sup><span class="e">E</span></td></tr>
+        <tr><td>Processes</td><td><span class="pill p-a">Watch</span></td><td>Delivery and click-and-collect issues show up in reviews<sup><a href="#s6">6</a></sup>. New warehouse automation should help</td></tr>
+        <tr><td>Organisation</td><td><span class="pill p-g">Strong</span></td><td>More than 500 people in the Technology & Automation division<sup><a href="#s3">3</a></sup></td></tr>
+        <tr><td>Technology</td><td><span class="pill p-g">Strong</span></td><td>New architecture built for AI forecasting, replenishment, pricing and personalisation<sup><a href="#s2">2</a></sup></td></tr>
+        <tr><td>Data</td><td><span class="pill p-a">Watch</span></td><td>Rich app and loyalty data. Little public sign yet of it turning into margin<span class="e">E</span></td></tr>
+        <tr><td>Performance</td><td><span class="pill p-r">Act now</span></td><td>EBITDA margin down from about 9.8% to 8.3%<span class="e">E</span>. Pre-tax loss of £71m after £138m of depreciation and amortisation<sup><a href="#s4">4</a></sup></td></tr>
+      </tbody>
+    </table>
+
+    <div class="proof rv">
+      <div class="lab">Where I've done this</div>
+      <ul>
+        <li>At <b>Valeo Health</b> in Dubai, I sized customer segments and found that retention in the largest one, 55% of customers, was the real growth lever. Repeat conversion reached <b>73%</b>.</li>
+        <li>At <b>Amazon</b>, I led a leadership-commissioned audit of three governance systems that drove new SLAs across four workstreams.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="ch" id="ch2">
+  <div class="wrap">
+    <div class="chhead rv">
+      <div><div class="num">02 · OPPORTUNITIES</div><h2>Six levers worth £16–30m of EBITDA a year.</h2>
+      <p class="sub">Three grow higher-margin revenue. Three cut the cost to serve. Together they take margin back to 10–11%.</p></div>
+      <div class="tags"><span class="tag">Growth and go-to-market</span><span class="tag">Cost and process</span><span class="tag">Operating model</span></div>
+    </div>
+
+    <div class="levers rv" id="levers"></div>
+    <div class="total rv"><div><b>Total annual EBITDA potential</b><br><span style="color:#C9CBF0;font-size:14px">On today's revenue, margin moves from 8.3% to about 10–11%</span></div><div class="big">£16–30m<span class="e" style="color:var(--cyan);border-color:var(--cyan)">E</span></div></div>
+    <p class="note">E marks my own estimates, built from the public figures in the sources. Phase one would test each one against real data in the first 20 days.</p>
+
+    <div class="proof rv">
+      <div class="lab">Where I've done this</div>
+      <ul>
+        <li>At <b>Amazon</b>, I built the investment case and monetisation model for Bodhi, an in-device ads business. It made <b>$15M</b> in its first year. A retail media offer works on the same logic.</li>
+        <li>Redesigning validation workflows cut testing time <b>82%</b>. At Valeo, mapping and automating the order and payment journey cut turnaround <b>60%</b>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="ch" id="ch3">
+  <div class="wrap">
+    <div class="chhead rv">
+      <div><div class="num">03 · AI ROADMAP</div><h2>Eight AI ideas. Three go first.</h2>
+      <p class="sub">Each idea is scored on value and on how easy it is to deliver with the data and systems H&B already has.</p></div>
+      <div class="tags"><span class="tag">AI use cases</span><span class="tag">Roadmap and priorities</span></div>
+    </div>
+
+    <div class="grid2">
+      <div class="rv"><svg class="mx" id="matrix" viewBox="0 0 520 420" role="img" aria-label="Value versus ease matrix of eight AI use cases"></svg></div>
+      <div class="card rv">
+        <h3>The use cases<small>Blue goes first. Grey waits for phase two.</small></h3>
+        <div class="mxlist" id="mxlist"></div>
+      </div>
+    </div>
+
+    <div class="tl rv">
+      <div class="phase"><div class="d">Days 1–20</div><h4>Baseline and design</h4><ul><li>Set the KPI baseline</li><li>Open data access</li><li>Design pilots and guardrails</li></ul></div>
+      <div class="phase"><div class="d">Days 21–70</div><h4>Pilot</h4><ul><li>Service assistant live on web chat</li><li>Nudges to app users, test against control</li><li>Staff copilot in 10 stores</li></ul></div>
+      <div class="phase"><div class="d">Days 71–100</div><h4>Measure and decide</h4><ul><li>Impact readout per pilot</li><li>Scale or stop each one</li><li>Business case for phase two</li></ul></div>
+    </div>
+
+    <div class="proof rv">
+      <div class="lab">Where I've done this</div>
+      <ul>
+        <li><b>Val</b>, the GenAI assistant I launched at Valeo, cut customer response time from five minutes to <b>20 seconds</b>.</li>
+        <li>An AI demand-intelligence model using LLM APIs raised engagement <b>60%</b> in four weeks.</li>
+        <li>An AI agent on Amazon Bedrock cut a 16-hour weekly report to <b>3.5 hours</b>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="ch" id="ch4">
+  <div class="wrap">
+    <div class="chhead rv">
+      <div><div class="num">04 · DELIVER AND TRACK</div><h2>One team, six workstreams, one tracker.</h2>
+      <p class="sub">Strategy only counts once it ships. This is how the 100 days would run.</p></div>
+      <div class="tags"><span class="tag">Coordinate expert teams</span><span class="tag">Track outcomes</span><span class="tag">Workshops</span></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card rv">
+        <h3>Workstreams and owners</h3>
+        <table class="tbl">
+          <thead><tr><th>Workstream</th><th>Owns</th><th>First output</th></tr></thead>
+          <tbody>
+            <tr><td>Strategy and value</td><td>Business case, PMO</td><td>Baseline and tracker</td></tr>
+            <tr><td>Data</td><td>Order, app and loyalty data</td><td>Test and control groups</td></tr>
+            <tr><td>Technology</td><td>App, web chat, Cerebro</td><td>Pilot integrations</td></tr>
+            <tr><td>AI</td><td>Models, prompts, guardrails</td><td>Evaluation set</td></tr>
+            <tr><td>Marketing and CRM</td><td>App journeys, brand partners</td><td>Nudge calendar</td></tr>
+            <tr><td>Store operations</td><td>Pilot stores, training</td><td>10 store champions</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card rv">
+        <h3>Kickoff workshop<small>Two and a half hours with the leadership team</small></h3>
+        <ul class="agenda">
+          <li><span>20 min</span>Goals and value at stake</li>
+          <li><span>20 min</span>Baseline KPIs, agreed on one page</li>
+          <li><span>40 min</span>Use-case vote on value and ease</li>
+          <li><span>40 min</span>Pilot design and success criteria</li>
+          <li><span>20 min</span>Data, risks and governance</li>
+          <li><span>10 min</span>Owners and next steps</li>
+        </ul>
+        <h3 style="margin-top:16px">Who needs to be in the room</h3>
+        <div class="stake">
+          <div><b>Sponsor</b>Group CEO<sup><a href="#s1">1</a></sup></div>
+          <div><b>Business case</b>CFO<sup><a href="#s13">13</a></sup></div>
+          <div><b>Delivery</b>Technology & Automation, CRM, store operations</div>
+          <div><b>Owner view</b>L1 Retail board<sup><a href="#s12">12</a></sup></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card rv" style="margin-top:22px">
+      <h3>KPI tracker<small>Reviewed every two weeks. Every metric has a next fix.</small></h3>
+      <table class="tbl">
+        <thead><tr><th>KPI</th><th>Today</th><th>Day 100 target</th><th>Next fix if behind</th></tr></thead>
+        <tbody>
+          <tr><td>EBITDA margin (run-rate)</td><td>8.3%<span class="e">E</span></td><td>+0.5 points</td><td>Scale the best two pilots first</td></tr>
+          <tr><td>One-star review share</td><td>19%<sup><a href="#s6">6</a></sup></td><td>16%</td><td>Route refund queries to the assistant first</td></tr>
+          <tr><td>Repeat purchase, app test group</td><td>Baseline in week 3</td><td>+5% vs control</td><td>Change nudge timing per product cycle</td></tr>
+          <tr><td>App share of revenue</td><td>4.0%<span class="e">E</span></td><td>5%</td><td>Push replenishment to web-only buyers</td></tr>
+          <tr><td>Staff copilot weekly use</td><td>0</td><td>70% of pilot staff</td><td>Load the 20 most-asked product questions</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="proof rv">
+      <div class="lab">Where I've done this</div>
+      <ul>
+        <li>I ran the <b>Alexa+</b> launch across 10+ UK and EU locales with 20+ Product, Engineering and Operations leaders. 5,000+ skills, <b>1M+ customers</b>, on time.</li>
+        <li>LLM-based monitoring I built flagged <b>56</b> launch-critical issues early. I led 15 Associate Program Managers.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="ch" id="ch5">
+  <div class="wrap">
+    <div class="chhead rv">
+      <div><div class="num">05 · DECIDE</div><h2>One page a CEO can say yes to.</h2>
+      <p class="sub">The analysis ends in a decision, a business case and a clear next phase.</p></div>
+      <div class="tags"><span class="tag">Business case</span><span class="tag">Decision memo</span><span class="tag">Next-phase proposal</span></div>
+    </div>
+
+    <div class="memo rv">
+      <div class="row"><b>Situation</b><div>Revenue up 11% to £981m. Record £124m investment, £43.5m in technology.</div></div>
+      <div class="row"><b>Complication</b><div>EBITDA down to £81.6m. Margin slipped to 8.3%. One review in five is one star.</div></div>
+      <div class="row"><b>Recommendation</b><div>Three AI pilots in 100 days, each tied to a P&L line. Scale only what pays back.</div></div>
+      <div class="row"><b>Value</b><div>£16–30m of annual EBITDA potential<span class="e">E</span></div></div>
+      <div class="row"><b>Decision</b><div>Approve the 100-day programme and a two-weekly P&L tracker.</div></div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-blue" href="HB-Decision-Memo.pdf" target="_blank" rel="noopener">Download the memo (PDF)</a><button class="btn btn-outline" id="openMap2">See what this shows</button></div>
+    </div>
+
+    <div class="next rv">
+      <div><b>Phase two. Forecasting</b>AI demand forecasting and replenishment across the store network.</div>
+      <div><b>Phase two. Retail media</b>A paid offer for brand partners built on app and loyalty data.</div>
+      <div><b>Phase two. Franchise playbook</b>A digital playbook for partners in the Middle East and Asia.</div>
+    </div>
+
+    <div class="proof rv">
+      <div class="lab">Where I've done this</div>
+      <ul>
+        <li>My <b>Bodhi</b> investment case went to senior leadership and became a <b>$15M</b> first-year business.</li>
+        <li>I also wrote the SOPs and training for Alexa's Arabic launch in Saudi Arabia, the UAE and Egypt, the same markets H&B's franchise partners serve.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="kicker">About me</div>
+    <h2>Strategy that ships.</h2>
+    <p>I'm finishing my INSEAD MBA in December 2026. Before that I spent about five years at Amazon on Alexa and Alexa+, most recently as Program Manager II, and did growth strategy and AI work at Valeo Health in Dubai. The part I like most is where a strategy has to become something that works.</p>
+    <div class="facts"><span>INSEAD MBA, Dec 2026</span><span>Amazon, Alexa and Alexa+</span><span>Valeo Health, Dubai</span><span>English, Hindi, Arabic</span><span>Open to Munich, London, Amsterdam</span></div>
+    <div class="ctas">
+      <a class="btn btn-cyan" href="Vivek_Singh_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/viveksinghinsead/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="mailto:vivek.singh26D@insead.edu">vivek.singh26D@insead.edu</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b style="color:var(--navy)">Sources</b>. E marks my own estimates from these figures.
+    <ol>
+      <li id="s1">Holland & Barrett, FY25 results, 3 March 2026. <a href="https://corporate.hollandandbarrett.com/news/03-03-2026/" target="_blank" rel="noopener">corporate.hollandandbarrett.com</a></li>
+      <li id="s2">CFOtech UK, "Holland & Barrett tech push lifts revenue towards £1bn", 4 March 2026. <a href="https://cfotech.co.uk/story/holland-barrett-tech-push-lifts-revenue-towards-gbp-1bn" target="_blank" rel="noopener">cfotech.co.uk</a></li>
+      <li id="s3">IT Brief UK, 4 March 2026. <a href="https://itbrief.co.uk/story/holland-barrett-tech-push-lifts-revenue-towards-gbp-1bn" target="_blank" rel="noopener">itbrief.co.uk</a></li>
+      <li id="s4">Irish Examiner, Holland & Barrett Ireland and group accounts. <a href="https://www.irishexaminer.com/business/companies/arid-41844366.html" target="_blank" rel="noopener">irishexaminer.com</a></li>
+      <li id="s5">Retail Times, "Holland & Barrett defies high street gloom", March 2026. <a href="https://retailtimes.co.uk/holland-barrett-defies-high-street-gloom-with-third-consecutive-year-of-double-digit-growth/" target="_blank" rel="noopener">retailtimes.co.uk</a></li>
+      <li id="s6">Trustpilot, Holland & Barrett reviews, October 2026 snapshot. <a href="https://uk.trustpilot.com/review/www.hollandandbarrett.com" target="_blank" rel="noopener">trustpilot.com</a></li>
+      <li id="s7">Retail Gazette, H&B&Me app launch, May 2025. <a href="https://www.retailgazette.co.uk/blog/2025/05/holland-and-barrett-app" target="_blank" rel="noopener">retailgazette.co.uk</a></li>
+      <li id="s8">RetailDetail, March 2026. <a href="https://www.retaildetail.eu/?p=41446" target="_blank" rel="noopener">retaildetail.eu</a></li>
+      <li id="s9">Holland & Barrett, UAE partnership with Al Khayyat Investments, May 2025, and DFI Retail Group partnership. <a href="https://corporate.hollandandbarrett.com/news/13-05-2025/" target="_blank" rel="noopener">corporate.hollandandbarrett.com</a></li>
+      <li id="s10">The Grocer, Cerebro in-store technology. <a href="https://www.thegrocer.co.uk/specialist-retailers/holland-and-barrett-completes-major-till-upgrade-as-part-of-new-tech-led-store-refit/685970.article" target="_blank" rel="noopener">thegrocer.co.uk</a></li>
+      <li id="s11">Retail Week, AI footfall analytics. <a href="https://www.retail-week.com/health-and-beauty/holland-and-barrett-invests-in-ai-to-track-footfall-across-stores/7046398.article" target="_blank" rel="noopener">retail-week.com</a></li>
+      <li id="s12">LetterOne, 2025 year in review, L1 Retail. <a href="https://letterone.com/news-and-insights/2025-year-in-review-l1-retail/" target="_blank" rel="noopener">letterone.com</a></li>
+      <li id="s13">Retail Technology Innovation Hub, interview with the CFO, June 2026. <a href="https://retailtechinnovationhub.com/home/2026/6/21/holland-and-barrett-cfo-vineta-bajaj-reclaims-narrative-on-customers-and-in-store-shopping" target="_blank" rel="noopener">retailtechinnovationhub.com</a></li>
+      <li id="s14">The Grocer, interview with the CEO on FY25 gross profit of £579.9m. <a href="https://www.thegrocer.co.uk/interviews/anthony-houghton-on-holland-and-barretts-epic-turnaround/716453.article" target="_blank" rel="noopener">thegrocer.co.uk</a></li>
+    </ol>
+    <p style="margin-top:16px">Independent analysis by Vivek Singh using public sources only. Not affiliated with or endorsed by Holland & Barrett.</p>
+  </div>
+</footer>
+
+<div class="modal" id="map" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+  <div class="box">
+    <button class="close" id="closeMap" aria-label="Close">×</button>
+    <h3 id="mapTitle">Ten consulting tasks, one case</h3>
+    <p>What a digital strategy consultant does day to day, and where this case shows it.</p>
+    <table class="tbl">
+      <thead><tr><th>#</th><th>The task</th><th>Where it shows</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Strategy, transformation and implementation for B2B and B2C clients</td><td><a class="go" href="#ch1">01 · B2C and B2B view</a></td></tr>
+        <tr><td>2</td><td>Structure challenges, find growth and efficiency levers, recommend</td><td><a class="go" href="#ch1">01 · Issue tree</a></td></tr>
+        <tr><td>3</td><td>Analyse markets, customers, competitors, model, processes, organisation, tech, data, performance</td><td><a class="go" href="#ch1">01 · Scorecard</a></td></tr>
+        <tr><td>4</td><td>Growth and go-to-market, cost, process and operating model</td><td><a class="go" href="#ch2">02 · Six levers</a></td></tr>
+        <tr><td>5</td><td>Assess AI use cases, set roadmaps and priorities</td><td><a class="go" href="#ch3">03 · Matrix and 100 days</a></td></tr>
+        <tr><td>6</td><td>Coordinate delivery with strategy, data, tech, AI, marketing and implementation experts</td><td><a class="go" href="#ch4">04 · Workstreams</a></td></tr>
+        <tr><td>7</td><td>Track outcomes, measure success, optimise with data</td><td><a class="go" href="#ch4">04 · KPI tracker</a></td></tr>
+        <tr><td>8</td><td>Management presentations, business cases, decision documents</td><td><a class="go" href="#ch5">05 · Memo</a></td></tr>
+        <tr><td>9</td><td>Client workshops and stakeholder engagement</td><td><a class="go" href="#ch4">04 · Workshop</a></td></tr>
+        <tr><td>10</td><td>Business development and proposals</td><td><a class="go" href="#ch5">05 · Phase two</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+(function(){
+  // progress bar
+  var bar=document.getElementById('progress');
+  function prog(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(Math.max(0,Math.min(1,p))*100)+'%';}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+
+  // reveal
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  } else { els.forEach(function(el){el.classList.add('in')}); }
+
+  // toggle
+  document.querySelectorAll('.toggle button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.toggle button').forEach(function(x){x.classList.remove('on')});
+      document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on');
+    });
+  });
+
+  // levers
+  var L=[
+    {g:'Grow higher-margin revenue',items:[
+      ['Repeat buying in the H&B&Me app','+5 to 8% on £249m digital sales at about 59% gross margin, after incentives',4,7],
+      ['Retail media for brand partners','0.5 to 1% of revenue at about 80% margin',4,8],
+      ['Franchise partner playbook','Higher sell-through with partners in the Middle East and Asia',1,3]]},
+    {g:'Cut the cost to serve',eff:true,items:[
+      ['AI forecasting and replenishment','1 to 1.5% of about £401m cost of goods, from fewer markdowns and write-offs',4,6],
+      ['GenAI service assistant','25 to 40% of order, refund and delivery contacts resolved without an agent',1,2],
+      ['Staffing from footfall data','1 to 2% better store labour productivity',2,4]]}
+  ];
+  var max=8, box=document.getElementById('levers'), html='';
+  L.forEach(function(grp){
+    html+='<div class="grouplab">'+grp.g+'</div>';
+    grp.items.forEach(function(it){
+      html+='<div class="lever'+(grp.eff?' eff':'')+'"><div class="name">'+it[0]+'<small>'+it[1]+'</small></div>'+
+        '<div class="track"><div class="range" data-l="'+(it[2]/max*100)+'" data-w="'+((it[3]-it[2])/max*100)+'" style="left:'+(it[2]/max*100)+'%"></div></div>'+
+        '<div class="val">£'+it[2]+'–'+it[3]+'m</div></div>';
+    });
+  });
+  box.innerHTML=html;
+  var lio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('.range').forEach(function(r){r.style.width=Math.max(4,parseFloat(r.dataset.w))+'%';});lio.unobserve(e.target);}})},{threshold:.2});
+  lio.observe(box);
+
+  // matrix
+  var U=[
+    ['A','GenAI service assistant for orders, refunds and deliveries',4.6,3.2,true],
+    ['B','Personalised replenishment nudges in the app',4.0,4.2,true],
+    ['C','Product-advice copilot for store staff in Cerebro',3.8,3.4,true],
+    ['D','AI demand forecasting and replenishment',2.8,4.6,false],
+    ['E','Promotion and price optimisation',2.0,4.3,false],
+    ['F','Retail media audience targeting for brands',2.6,4.0,false],
+    ['G','Store staffing from AI footfall data',3.0,3.0,false],
+    ['H','Insight dashboard for franchise partners',4.2,2.2,false]
+  ];
+  var svg=document.getElementById('matrix'), W=520,H=420, m={l:56,r:20,t:24,b:52};
+  var pw=W-m.l-m.r, ph=H-m.t-m.b;
+  function X(v){return m.l+(v-1)/4*pw} function Y(v){return m.t+ph-(v-1)/4*ph}
+  var s='';
+  s+='<rect x="'+X(3)+'" y="'+m.t+'" width="'+(pw/2)+'" height="'+(ph/2)+'" fill="#F2F2FD"/>';
+  s+='<text x="'+(X(5)-8)+'" y="'+(m.t+18)+'" text-anchor="end" font-size="12" font-weight="800" fill="#0400D4" letter-spacing="1">DO FIRST</text>';
+  s+='<line x1="'+m.l+'" y1="'+(m.t+ph)+'" x2="'+(m.l+pw)+'" y2="'+(m.t+ph)+'" stroke="#282D35" stroke-width="1.2"/>';
+  s+='<line x1="'+m.l+'" y1="'+m.t+'" x2="'+m.l+'" y2="'+(m.t+ph)+'" stroke="#282D35" stroke-width="1.2"/>';
+  s+='<line x1="'+X(3)+'" y1="'+m.t+'" x2="'+X(3)+'" y2="'+(m.t+ph)+'" stroke="#E3E2EE" stroke-dasharray="4 4"/>';
+  s+='<line x1="'+m.l+'" y1="'+Y(3)+'" x2="'+(m.l+pw)+'" y2="'+Y(3)+'" stroke="#E3E2EE" stroke-dasharray="4 4"/>';
+  s+='<text x="'+(m.l+pw/2)+'" y="'+(H-14)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#5E6472">EASE OF DELIVERY  →</text>';
+  s+='<text transform="translate(18,'+(m.t+ph/2)+') rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#5E6472">VALUE  →</text>';
+  U.forEach(function(u){
+    var cx=X(u[2]),cy=Y(u[3]);
+    s+='<g class="pt"><title>'+u[1]+'</title><circle cx="'+cx+'" cy="'+cy+'" r="15" fill="'+(u[4]?'#0400D4':'#8C8FA8')+'"'+(u[4]?' stroke="#23FCF0" stroke-width="3"':'')+'/>'+
+       '<text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">'+u[0]+'</text></g>';
+  });
+  svg.innerHTML=s;
+  document.getElementById('mxlist').innerHTML=U.map(function(u){return '<div><span class="dotk'+(u[4]?' top':'')+'">'+u[0]+'</span><span>'+u[1]+'</span></div>'}).join('');
+
+  // modal
+  var map=document.getElementById('map');
+  function open(){map.classList.add('on')} function close(){map.classList.remove('on')}
+  document.getElementById('openMap').addEventListener('click',open);
+  document.getElementById('openMap2').addEventListener('click',open);
+  document.getElementById('closeMap').addEventListener('click',close);
+  map.addEventListener('click',function(e){if(e.target===map)close()});
+  map.querySelectorAll('a.go').forEach(function(a){a.addEventListener('click',close)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+</body>
+</html>
