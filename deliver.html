@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deliver and track · Vivek Singh · Outside-in</title>
+<meta name="description" content="An outside-in diagnostic by Vivek Singh. How AI could turn Holland & Barrett's growth into margin, using public data only.">
+<meta property="og:title" content="Outside-in: turning growth into margin with AI">
+<meta property="og:description" content="One real company, public data only, the work a strategy consultant does before seeing client data. By Vivek Singh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">VIVEK SINGH</a>
+    <div class="menu"><a href="index.html">Home</a><a href="diagnose.html"><b>01</b>Diagnose</a><a href="opportunities.html"><b>02</b>Opportunities</a><a href="roadmap.html"><b>03</b>AI roadmap</a><a href="deliver.html" class="active"><b>04</b>Deliver and track</a><a href="decide.html"><b>05</b>Decide</a><a href="about.html">About</a></div>
+    <div class="navlinks"><a class="btn btn-cyan" href="HB-Decision-Memo.pdf" target="_blank" rel="noopener">Memo PDF</a></div>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+<div class="band"><div class="wrap"><div class="crumb"><a href="index.html">Holland & Barrett case</a> · Chapter 04 of 05</div><div class="steps"><a href="diagnose.html" class="done" aria-label="Chapter 01"></a><a href="opportunities.html" class="done" aria-label="Chapter 02"></a><a href="roadmap.html" class="done" aria-label="Chapter 03"></a><a href="deliver.html" class="cur" aria-label="Chapter 04"></a><a href="decide.html" class="" aria-label="Chapter 05"></a></div><div class="q"><b>The key question.</b> How can H&B add £15m+ of EBITDA within 24 months without slowing growth? <button class="btn btn-ghost" id="openMap" style="margin-left:6px;padding:6px 12px;font-size:11px">What this shows</button></div></div></div>
+<section class="ch" id="ch4">
+  <div class="wrap">
+    <div class="chhead rv">
+      <div><div class="num">04 · DELIVER AND TRACK</div><h2>One team, six workstreams, one tracker.</h2>
+      <p class="sub">Strategy only counts once it ships. This is how the 100 days would run.</p></div>
+      <div class="tags"><span class="tag">Coordinate expert teams</span><span class="tag">Track outcomes</span><span class="tag">Workshops</span></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card rv">
+        <h3>Workstreams and owners</h3>
+        <table class="tbl">
+          <thead><tr><th>Workstream</th><th>Owns</th><th>First output</th></tr></thead>
+          <tbody>
+            <tr><td>Strategy and value</td><td>Business case, PMO</td><td>Baseline and tracker</td></tr>
+            <tr><td>Data</td><td>Order, app and loyalty data</td><td>Test and control groups</td></tr>
+            <tr><td>Technology</td><td>App, web chat, Cerebro</td><td>Pilot integrations</td></tr>
+            <tr><td>AI</td><td>Models, prompts, guardrails</td><td>Evaluation set</td></tr>
+            <tr><td>Marketing and CRM</td><td>App journeys, brand partners</td><td>Nudge calendar</td></tr>
+            <tr><td>Store operations</td><td>Pilot stores, training</td><td>10 store champions</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card rv">
+        <h3>Kickoff workshop<small>Two and a half hours with the leadership team</small></h3>
+        <ul class="agenda">
+          <li><span>20 min</span>Goals and value at stake</li>
+          <li><span>20 min</span>Baseline KPIs, agreed on one page</li>
+          <li><span>40 min</span>Use-case vote on value and ease</li>
+          <li><span>40 min</span>Pilot design and success criteria</li>
+          <li><span>20 min</span>Data, risks and governance</li>
+          <li><span>10 min</span>Owners and next steps</li>
+        </ul>
+        <h3 style="margin-top:16px">Who needs to be in the room</h3>
+        <div class="stake">
+          <div><b>Sponsor</b>Group CEO<sup><a href="sources.html#s1">1</a></sup></div>
+          <div><b>Business case</b>CFO<sup><a href="sources.html#s13">13</a></sup></div>
+          <div><b>Delivery</b>Technology & Automation, CRM, store operations</div>
+          <div><b>Owner view</b>L1 Retail board<sup><a href="sources.html#s12">12</a></sup></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card rv" style="margin-top:22px">
+      <h3>KPI tracker<small>Reviewed every two weeks. Every metric has a next fix.</small></h3>
+      <table class="tbl">
+        <thead><tr><th>KPI</th><th>Today</th><th>Day 100 target</th><th>Next fix if behind</th></tr></thead>
+        <tbody>
+          <tr><td>EBITDA margin (run-rate)</td><td>8.3%<span class="e">E</span></td><td>+0.5 points</td><td>Scale the best two pilots first</td></tr>
+          <tr><td>One-star review share</td><td>19%<sup><a href="sources.html#s6">6</a></sup></td><td>16%</td><td>Route refund queries to the assistant first</td></tr>
+          <tr><td>Repeat purchase, app test group</td><td>Baseline in week 3</td><td>+5% vs control</td><td>Change nudge timing per product cycle</td></tr>
+          <tr><td>App share of revenue</td><td>4.0%<span class="e">E</span></td><td>5%</td><td>Push replenishment to web-only buyers</td></tr>
+          <tr><td>Staff copilot weekly use</td><td>0</td><td>70% of pilot staff</td><td>Load the 20 most-asked product questions</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="proof rv">
+      <div class="lab">Where I've done this</div>
+      <ul>
+        <li>I ran the <b>Alexa+</b> launch across 10+ UK and EU locales with 20+ Product, Engineering and Operations leaders. 5,000+ skills, <b>1M+ customers</b>, on time.</li>
+        <li>LLM-based monitoring I built flagged <b>56</b> launch-critical issues early. I led 15 Associate Program Managers.</li>
+      </ul>
+    </div>
+  <div class="pn"><a href="roadmap.html"><small>Previous · 03</small>← AI roadmap</a><a class="next" href="decide.html"><small>Next · 05</small>Decide →</a></div>
+  </div>
+</section>
+<div class="modal" id="map" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+  <div class="box">
+    <button class="close" id="closeMap" aria-label="Close">×</button>
+    <h3 id="mapTitle">Ten consulting tasks, one case</h3>
+    <p>What a digital strategy consultant does day to day, and where this case shows it.</p>
+    <table class="tbl">
+      <thead><tr><th>#</th><th>The task</th><th>Where it shows</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Strategy, transformation and implementation for B2B and B2C clients</td><td><a class="go" href="diagnose.html">01 · B2C and B2B view</a></td></tr>
+        <tr><td>2</td><td>Structure challenges, find growth and efficiency levers, recommend</td><td><a class="go" href="diagnose.html">01 · Issue tree</a></td></tr>
+        <tr><td>3</td><td>Analyse markets, customers, competitors, model, processes, organisation, tech, data, performance</td><td><a class="go" href="diagnose.html">01 · Scorecard</a></td></tr>
+        <tr><td>4</td><td>Growth and go-to-market, cost, process and operating model</td><td><a class="go" href="opportunities.html">02 · Six levers</a></td></tr>
+        <tr><td>5</td><td>Assess AI use cases, set roadmaps and priorities</td><td><a class="go" href="roadmap.html">03 · Matrix and 100 days</a></td></tr>
+        <tr><td>6</td><td>Coordinate delivery with strategy, data, tech, AI, marketing and implementation experts</td><td><a class="go" href="deliver.html">04 · Workstreams</a></td></tr>
+        <tr><td>7</td><td>Track outcomes, measure success, optimise with data</td><td><a class="go" href="deliver.html">04 · KPI tracker</a></td></tr>
+        <tr><td>8</td><td>Management presentations, business cases, decision documents</td><td><a class="go" href="decide.html">05 · Memo</a></td></tr>
+        <tr><td>9</td><td>Client workshops and stakeholder engagement</td><td><a class="go" href="deliver.html">04 · Workshop</a></td></tr>
+        <tr><td>10</td><td>Business development and proposals</td><td><a class="go" href="decide.html">05 · Phase two</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<footer class="mini-foot"><div class="wrap">Independent analysis by Vivek Singh using public sources only. Not affiliated with or endorsed by Holland & Barrett. <a href="sources.html">Sources and method</a> · <a href="about.html">About me</a> · <a href="Vivek_Singh_CV.pdf" target="_blank" rel="noopener">CV</a></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

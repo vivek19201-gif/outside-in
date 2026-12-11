@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · Vivek Singh · Outside-in</title>
+<meta name="description" content="An outside-in diagnostic by Vivek Singh. How AI could turn Holland & Barrett's growth into margin, using public data only.">
+<meta property="og:title" content="Outside-in: turning growth into margin with AI">
+<meta property="og:description" content="One real company, public data only, the work a strategy consultant does before seeing client data. By Vivek Singh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">VIVEK SINGH</a>
+    <div class="menu"><a href="index.html">Home</a><a href="diagnose.html"><b>01</b>Diagnose</a><a href="opportunities.html"><b>02</b>Opportunities</a><a href="roadmap.html"><b>03</b>AI roadmap</a><a href="deliver.html"><b>04</b>Deliver and track</a><a href="decide.html"><b>05</b>Decide</a><a href="about.html">About</a></div>
+    <div class="navlinks"><a class="btn btn-cyan" href="HB-Decision-Memo.pdf" target="_blank" rel="noopener">Memo PDF</a></div>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+<div class="band"><div class="wrap"><div class="crumb"><a href="index.html">Holland & Barrett case</a> · Sources and method</div></div></div><section class="ch"><div class="wrap"><div class="chhead"><div class="num">SOURCES AND METHOD</div><h2>Public data only.</h2><p class="sub">Every figure links to a public source. E marks my own estimates built from those figures. A real engagement would test each estimate against client data in the first 20 days.</p></div><div class="card" style="font-size:14px"><ol style="margin-left:18px;display:grid;gap:8px">
+      <li id="s1">Holland & Barrett, FY25 results, 3 March 2026. <a href="https://corporate.hollandandbarrett.com/news/03-03-2026/" target="_blank" rel="noopener">corporate.hollandandbarrett.com</a></li>
+      <li id="s2">CFOtech UK, "Holland & Barrett tech push lifts revenue towards £1bn", 4 March 2026. <a href="https://cfotech.co.uk/story/holland-barrett-tech-push-lifts-revenue-towards-gbp-1bn" target="_blank" rel="noopener">cfotech.co.uk</a></li>
+      <li id="s3">IT Brief UK, 4 March 2026. <a href="https://itbrief.co.uk/story/holland-barrett-tech-push-lifts-revenue-towards-gbp-1bn" target="_blank" rel="noopener">itbrief.co.uk</a></li>
+      <li id="s4">Irish Examiner, Holland & Barrett Ireland and group accounts. <a href="https://www.irishexaminer.com/business/companies/arid-41844366.html" target="_blank" rel="noopener">irishexaminer.com</a></li>
+      <li id="s5">Retail Times, "Holland & Barrett defies high street gloom", March 2026. <a href="https://retailtimes.co.uk/holland-barrett-defies-high-street-gloom-with-third-consecutive-year-of-double-digit-growth/" target="_blank" rel="noopener">retailtimes.co.uk</a></li>
+      <li id="s6">Trustpilot, Holland & Barrett reviews, October 2026 snapshot. <a href="https://uk.trustpilot.com/review/www.hollandandbarrett.com" target="_blank" rel="noopener">trustpilot.com</a></li>
+      <li id="s7">Retail Gazette, H&B&Me app launch, May 2025. <a href="https://www.retailgazette.co.uk/blog/2025/05/holland-and-barrett-app" target="_blank" rel="noopener">retailgazette.co.uk</a></li>
+      <li id="s8">RetailDetail, March 2026. <a href="https://www.retaildetail.eu/?p=41446" target="_blank" rel="noopener">retaildetail.eu</a></li>
+      <li id="s9">Holland & Barrett, UAE partnership with Al Khayyat Investments, May 2025, and DFI Retail Group partnership. <a href="https://corporate.hollandandbarrett.com/news/13-05-2025/" target="_blank" rel="noopener">corporate.hollandandbarrett.com</a></li>
+      <li id="s10">The Grocer, Cerebro in-store technology. <a href="https://www.thegrocer.co.uk/specialist-retailers/holland-and-barrett-completes-major-till-upgrade-as-part-of-new-tech-led-store-refit/685970.article" target="_blank" rel="noopener">thegrocer.co.uk</a></li>
+      <li id="s11">Retail Week, AI footfall analytics. <a href="https://www.retail-week.com/health-and-beauty/holland-and-barrett-invests-in-ai-to-track-footfall-across-stores/7046398.article" target="_blank" rel="noopener">retail-week.com</a></li>
+      <li id="s12">LetterOne, 2025 year in review, L1 Retail. <a href="https://letterone.com/news-and-insights/2025-year-in-review-l1-retail/" target="_blank" rel="noopener">letterone.com</a></li>
+      <li id="s13">Retail Technology Innovation Hub, interview with the CFO, June 2026. <a href="https://retailtechinnovationhub.com/home/2026/6/21/holland-and-barrett-cfo-vineta-bajaj-reclaims-narrative-on-customers-and-in-store-shopping" target="_blank" rel="noopener">retailtechinnovationhub.com</a></li>
+      <li id="s14">The Grocer, interview with the CEO on FY25 gross profit of £579.9m. <a href="https://www.thegrocer.co.uk/interviews/anthony-houghton-on-holland-and-barretts-epic-turnaround/716453.article" target="_blank" rel="noopener">thegrocer.co.uk</a></li>
+    </ol></div></div></section>
+
+<div class="modal" id="map" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+  <div class="box">
+    <button class="close" id="closeMap" aria-label="Close">×</button>
+    <h3 id="mapTitle">Ten consulting tasks, one case</h3>
+    <p>What a digital strategy consultant does day to day, and where this case shows it.</p>
+    <table class="tbl">
+      <thead><tr><th>#</th><th>The task</th><th>Where it shows</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Strategy, transformation and implementation for B2B and B2C clients</td><td><a class="go" href="diagnose.html">01 · B2C and B2B view</a></td></tr>
+        <tr><td>2</td><td>Structure challenges, find growth and efficiency levers, recommend</td><td><a class="go" href="diagnose.html">01 · Issue tree</a></td></tr>
+        <tr><td>3</td><td>Analyse markets, customers, competitors, model, processes, organisation, tech, data, performance</td><td><a class="go" href="diagnose.html">01 · Scorecard</a></td></tr>
+        <tr><td>4</td><td>Growth and go-to-market, cost, process and operating model</td><td><a class="go" href="opportunities.html">02 · Six levers</a></td></tr>
+        <tr><td>5</td><td>Assess AI use cases, set roadmaps and priorities</td><td><a class="go" href="roadmap.html">03 · Matrix and 100 days</a></td></tr>
+        <tr><td>6</td><td>Coordinate delivery with strategy, data, tech, AI, marketing and implementation experts</td><td><a class="go" href="deliver.html">04 · Workstreams</a></td></tr>
+        <tr><td>7</td><td>Track outcomes, measure success, optimise with data</td><td><a class="go" href="deliver.html">04 · KPI tracker</a></td></tr>
+        <tr><td>8</td><td>Management presentations, business cases, decision documents</td><td><a class="go" href="decide.html">05 · Memo</a></td></tr>
+        <tr><td>9</td><td>Client workshops and stakeholder engagement</td><td><a class="go" href="deliver.html">04 · Workshop</a></td></tr>
+        <tr><td>10</td><td>Business development and proposals</td><td><a class="go" href="decide.html">05 · Phase two</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<footer class="mini-foot"><div class="wrap">Independent analysis by Vivek Singh using public sources only. Not affiliated with or endorsed by Holland & Barrett. <a href="sources.html">Sources and method</a> · <a href="about.html">About me</a> · <a href="Vivek_Singh_CV.pdf" target="_blank" rel="noopener">CV</a></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
